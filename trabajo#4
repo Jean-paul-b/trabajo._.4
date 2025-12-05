@@ -1,0 +1,41 @@
+public class Libro {
+
+    private String titulo;
+    private String autor;
+    private int anio;
+
+    public Libro(String titulo, String autor, int anio) {
+        if (anio < 0) {
+            throw new IllegalArgumentException("El año no puede ser negativo.");
+        }
+        setTitulo(titulo);
+        setAutor(autor);
+        this.anio = anio;
+    }
+
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public void setTitulo(String titulo) {
+        if (titulo == null || titulo.trim().isEmpty()) {
+            throw new IllegalArgumentException("El título no puede ser vacío.");
+        }
+        this.titulo = titulo;
+    }
+
+    public String getAutor() {
+        return autor;
+    }
+
+    public void setAutor(String autor) {
+        if (autor == null || autor.trim().isEmpty()) {
+            throw new IllegalArgumentException("El autor no puede ser vacío.");
+        }
+        this.autor = autor;
+    }
+
+    public int getAnio() {
+        return anio;
+    }
+}
